@@ -38,7 +38,7 @@ h1 > span { display: block; }
 .authors li, .affiliations li { white-space: nowrap; }
 sup { font-size: .68em; line-height: 0; vertical-align: super; }
 .authors sup { margin-left: .14rem; }
-.affiliations { margin-top: .7rem; gap: .2rem 1.2rem; font-size: .85rem; color: var(--muted); }
+.affiliations { margin-top: .7rem; gap: .2rem 1.2rem; font-size: 1rem; color: var(--muted); }
 .equal { font-size: .75rem; color: var(--muted); margin-top: .45rem; }
 .resources { display: flex; justify-content: center; gap: .7rem; flex-wrap: wrap; margin-top: 14px; }
 .resource {
@@ -219,7 +219,8 @@ code { font: inherit; }
   h1 { margin-bottom: 17px; font-size: clamp(1.82rem, 6.5vw, 2.1rem); }
   h1 > span { display: inline; }
   .authors { gap: .15rem .72rem; font-size: .87rem; }
-  .affiliations { font-size: .76rem; }
+  .affiliations { font-size: .9rem; }
+  .affiliations li { white-space: normal; }
   .venue { margin-top: 13px; }
   .section { padding-block: 37px; }
   #dataset { padding-top: 25px; }

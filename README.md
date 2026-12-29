@@ -6,4 +6,4 @@ For GitHub Pages, place the contents of this directory, including `.nojekyll`, a
 
 The paper, repository, and dataset links are in `index.html`.
 
-The public figures use annotation geometry and schematics. For an authorized private photo preview, set `elsa-preview-image` in a preview copy of `index.html` to the 768 × 433 example image. Put `target.jpg`, `crosswalk.jpg`, and `phone.jpg` beside it for the method figures. The public site works without these files.
+The four street photos used in the figures are in `preview/`. Keep that directory beside `index.html` when serving the site.
