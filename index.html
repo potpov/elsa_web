@@ -7,7 +7,7 @@
   <meta name="elsa-preview-image" content="preview/street.jpg">
   <title>ELSA · Evaluating Localization of Social Activities</title>
   <link rel="icon" href="assets/crown.svg?v=2" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/site.css?v=37">
+  <link rel="stylesheet" href="assets/site.css?v=38">
   <script defer src="assets/site.js?v=35"></script>
 </head>
 <body id="top">
@@ -54,6 +54,11 @@
         <svg class="icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
           <path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.23.48-2.7-.95-2.7-.95-.37-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.32.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.88.31-1.59.82-2.15-.08-.2-.35-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.43 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.19c0 .21.14.46.55.38A8 8 0 0 0 8 0z"/>
         </svg> Repository
+      </a>
+      <a class="resource" href="https://pypi.org/project/elsa-ovd/" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/>
+        </svg> PyPI
       </a>
     </div>
   </header>
@@ -154,44 +159,20 @@
         <div class="usage">
           <div>
             <h3>Run DBA on overlapping boxes</h3>
-            <p>Install <a href="https://pypi.org/project/elsa-ovd/">elsa-ovd</a> once for both methods with Python 3.10 or later. Both examples run without the dataset.</p>
-            <p>DBA returns the row indices of true and false positives. The two descriptions of a person standing agree. Changing the second to walking makes both predictions false positives.</p>
-            <div class="codebox">
-              <div class="code-header">
-                <span>Terminal</span>
-                <button type="button" class="button subtle" data-copy="dba-install" aria-live="polite" data-interactive hidden>Copy</button>
-              </div>
-              <pre><code id="dba-install">pip install elsa-ovd</code></pre>
-            </div>
+            <p>Each row gives a box and its confidence score. Both boxes match the same person standing, so DBA returns rows 0 and 1 as true positives (<code>tp</code>).</p>
+            <p>Change the second label to <code>alone|walking</code>. The predictions now contradict each other, so both count as false positives (<code>fp</code>).</p>
           </div>
           <div class="codebox">
             <div class="code-header">
               <span>Python</span>
               <button type="button" class="button subtle" data-copy="dba-code" aria-live="polite" data-interactive hidden>Copy</button>
             </div>
-            <pre><code id="dba-code"><span class="code-keyword">import</span> torch
-<span class="code-keyword">import</span> elsa
-
-standing = "alone|standing"
-target = [[10, 10, 110, 110]]
-predictions = {
-    <span class="code-comment"># x1, y1, x2, y2, confidence</span>
-    "boxes": torch.tensor([
-        [10, 10, 110, 110, 0.84],
-        [12, 10, 112, 110, 0.77],
-    ]),
-    "labels": [standing, standing],
-    "targets": torch.tensor(target),
-    "target_labels": [standing],
-}
-
-tp, fp = elsa.dba(predictions)
-print(tp)  <span class="code-comment"># tensor([0, 1])</span>
-
-<span class="code-comment"># Try a conflicting state.</span>
-predictions["labels"][1] = "alone|walking"
-tp, fp = elsa.dba(predictions)
-print(fp)  <span class="code-comment"># tensor([0, 1])</span></code></pre>
+            <pre><code id="dba-code"><span class="code-keyword">import</span> elsa, torch
+boxes = torch.tensor([[0, 0, 10, 10, 0.84], [1, 0, 11, 10, 0.77]])
+labels = ["alone|standing", "alone|standing"]
+target = torch.tensor([[0, 0, 10, 10]])
+tp, fp = elsa.dba(boxes, labels, target, ["alone|standing"])
+print(tp.tolist(), fp.tolist())  <span class="code-comment"># [0, 1] []</span></code></pre>
           </div>
         </div>
       </div>
@@ -251,15 +232,8 @@ print(fp)  <span class="code-comment"># tensor([0, 1])</span></code></pre>
         <div class="usage">
           <div>
             <h3>Rank the two descriptions</h3>
-            <p>Use the same package as DBA. Each row gives the scores for person, state and activity. The score for <em>using a phone</em> is the mean of <em>using</em> (0.52) and <em>phone</em> (0.66).</p>
+            <p>Each row gives the scores for person, state and activity. The score for <em>using a phone</em> is the mean of <em>using</em> (0.52) and <em>phone</em> (0.66).</p>
             <p>N-LSE ranks the second description higher because the scores are consistent across all three labels.</p>
-            <div class="codebox">
-              <div class="code-header">
-                <span>Terminal</span>
-                <button type="button" class="button subtle" data-copy="nlse-install" aria-live="polite" data-interactive hidden>Copy</button>
-              </div>
-              <pre><code id="nlse-install">pip install elsa-ovd</code></pre>
-            </div>
           </div>
           <div class="codebox">
             <div class="code-header">

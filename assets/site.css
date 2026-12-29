@@ -98,7 +98,7 @@ h3 { font-size: 1.2rem; line-height: 1.3; letter-spacing: -.025em; }
 .dataset-copy strong { color: var(--ink); }
 .download pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 .download summary { color: var(--accent); font-weight: 650; cursor: pointer; width: fit-content; }
-.download summary:hover, .download a, .usage a { text-decoration: underline; text-underline-offset: .18em; }
+.download summary:hover, .download a { text-decoration: underline; text-underline-offset: .18em; }
 .stats { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 13px; padding: 1.1rem 1.25rem 1.15rem; }
 .stats figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .15rem 1rem; margin-bottom: .67rem; font-size: .9rem; }
 .stats figcaption span { font-size: .76rem; color: var(--muted); }
@@ -194,6 +194,9 @@ h3 { font-size: 1.2rem; line-height: 1.3; letter-spacing: -.025em; }
 .score-demo[data-mode="nlse"] .token-score[data-label] { background: #f4e9f0; border-color: #e4cede; }
 .usage { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(1.1rem, 5vw, 4rem); align-items: center; margin-top: 26px; }
 .usage p + p { margin-top: -.25rem; }
+.usage p:last-child { margin-bottom: 0; }
+.usage p code { color: var(--accent); font: .9em var(--mono); }
+#dba pre { white-space: pre-wrap; }
 .usage > div, .dataset-copy { min-width: 0; }
 .codebox { min-width: 0; overflow: hidden; border: 1px solid #493444; background: #302431; color: #fcf3f8; border-radius: 10px; }
 .code-header { display: flex; align-items: center; justify-content: space-between; gap: .7rem; padding: .56rem .9rem; background: #422e3e; color: #eedce9; font-size: .78rem; font-weight: 650; }
@@ -231,6 +234,8 @@ code { font: inherit; }
   .affiliations { font-size: .9rem; }
   .affiliations li { white-space: normal; }
   .venue { margin-top: 13px; }
+  .resources { gap: .4rem; }
+  .resource { gap: .35rem; padding-inline: .55rem; font-size: .8rem; }
   .section { padding-block: 37px; }
   #dataset { padding-top: 25px; }
   .figure-toolbar { padding: .63rem .72rem; }
