@@ -147,11 +147,19 @@ function playDba() {
   dbaTimer = window.setTimeout(finish, 960);
 }
 
-const dbaExamples = [
-  {kind: "synonym", title: "Synonymous queries", labels: ["A person standing", "An individual standing"]},
-  {kind: "conflict", title: "Contradictory queries", labels: ["Someone standing", "Someone walking"]},
-];
 const dbaExampleLabel = document.getElementById("dba-example");
+const dbaExamples = [
+  {
+    kind: "synonym",
+    caption: dbaExampleLabel.textContent,
+    labels: ["A person standing", "An individual standing"],
+  },
+  {
+    kind: "conflict",
+    caption: "DBA rejects both descriptions because they disagree on whether the person is standing or walking.",
+    labels: ["Someone standing", "Someone walking"],
+  },
+];
 let dbaExampleIndex = 0;
 
 for (const arrow of dba.querySelectorAll("[data-dba-step]")) {
@@ -161,7 +169,7 @@ for (const arrow of dba.querySelectorAll("[data-dba-step]")) {
     const example = dbaExamples[dbaExampleIndex];
     dba.dataset.case = example.kind;
     dbaOutcome.textContent = example.kind === "conflict" ? "Both false positives" : "Both true positives";
-    dbaExampleLabel.textContent = `${example.title} · ${dbaExampleIndex + 1} of ${count}`;
+    dbaExampleLabel.textContent = example.caption;
     for (const label of dba.querySelectorAll("[data-dba-label]")) {
       label.textContent = example.labels[Number(label.dataset.dbaLabel)];
     }

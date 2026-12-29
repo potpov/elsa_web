@@ -8,7 +8,7 @@
   <title>ELSA · Evaluating Localization of Social Activities</title>
   <link rel="icon" href="assets/crown.svg?v=2" type="image/svg+xml">
   <link rel="stylesheet" href="assets/site.css?v=38">
-  <script defer src="assets/site.js?v=35"></script>
+  <script defer src="assets/site.js?v=36"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -125,7 +125,7 @@
             <button type="button" class="example-arrow" data-dba-step="-1" aria-label="Previous DBA example" aria-controls="dba-comparison" data-interactive hidden>
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10 3-5 5 5 5"/></svg>
             </button>
-            <div class="dba-caption"><strong>DBA vs NMS</strong><span class="control-label" id="dba-example" aria-live="polite">Synonymous queries · 1 of 2</span></div>
+            <div class="dba-caption"><strong>DBA vs NMS</strong><span class="control-label" id="dba-example" aria-live="polite">DBA accepts both descriptions because they agree that the person is standing.</span></div>
             <button type="button" class="example-arrow" data-dba-step="1" aria-label="Next DBA example" aria-controls="dba-comparison" data-interactive hidden>
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>
             </button>
@@ -158,9 +158,9 @@
 
         <div class="usage">
           <div>
-            <h3>Run DBA on overlapping boxes</h3>
-            <p>Each row gives a box and its confidence score. Both boxes match the same person standing, so DBA returns rows 0 and 1 as true positives (<code>tp</code>).</p>
-            <p>Change the second label to <code>alone|walking</code>. The predictions now contradict each other, so both count as false positives (<code>fp</code>).</p>
+            <h3>Run DBA on the standing example</h3>
+            <p>“A person standing” and “An individual standing” both map to the label <code>standing</code>. Each row in <code>boxes</code> gives four coordinates and a confidence score.</p>
+            <p>DBA returns rows 0 and 1 as true positives (<code>tp</code>) and no false positives (<code>fp</code>).</p>
           </div>
           <div class="codebox">
             <div class="code-header">
@@ -169,9 +169,9 @@
             </div>
             <pre><code id="dba-code"><span class="code-keyword">import</span> elsa, torch
 boxes = torch.tensor([[0, 0, 10, 10, 0.84], [1, 0, 11, 10, 0.77]])
-labels = ["alone|standing", "alone|standing"]
+labels = ["standing", "standing"]
 target = torch.tensor([[0, 0, 10, 10]])
-tp, fp = elsa.dba(boxes, labels, target, ["alone|standing"])
+tp, fp = elsa.dba(boxes, labels, target, ["standing"])
 print(tp.tolist(), fp.tolist())  <span class="code-comment"># [0, 1] []</span></code></pre>
           </div>
         </div>
