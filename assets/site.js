@@ -255,24 +255,25 @@ if (!reducedMotion.matches && "IntersectionObserver" in window) {
   for (const figure of animations.keys()) observer.observe(figure);
 }
 
-const copy = document.getElementById("copy-bib");
-const bibtex = document.getElementById("bibtex");
-let copyTimer;
-
-copy.addEventListener("click", async () => {
-  window.clearTimeout(copyTimer);
-  try {
-    await navigator.clipboard.writeText(bibtex.textContent);
-    copy.textContent = "Copied";
-  } catch {
-    const selection = window.getSelection();
-    const range = document.createRange();
-    range.selectNodeContents(bibtex);
-    selection.removeAllRanges();
-    selection.addRange(range);
-    copy.textContent = "Text selected";
-  }
-  copyTimer = window.setTimeout(() => { copy.textContent = "Copy BibTeX"; }, 1800);
-});
+for (const button of document.querySelectorAll("[data-copy]")) {
+  const code = document.getElementById(button.dataset.copy);
+  const label = button.textContent;
+  let timer;
+  button.addEventListener("click", async () => {
+    window.clearTimeout(timer);
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      button.textContent = "Copied";
+    } catch {
+      const selection = window.getSelection();
+      const range = document.createRange();
+      range.selectNodeContents(code);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      button.textContent = "Text selected";
+    }
+    timer = window.setTimeout(() => { button.textContent = label; }, 1800);
+  });
+}
 
 for (const control of document.querySelectorAll("[data-interactive]")) control.hidden = false;
