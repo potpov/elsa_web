@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ELSA is a multi-label benchmark and evaluation framework for open-vocabulary detection of social activities in street-level images.">
+  <meta name="elsa-preview-image" content="">
+  <title>ELSA · Evaluating Localization of Social Activities</title>
+  <link rel="icon" href="assets/crown.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css?v=34">
+  <script defer src="assets/site.js?v=34"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="topbar">
+    <nav class="wrap navigation" aria-label="Project page">
+      <div class="nav-links">
+        <a href="#dataset">Dataset</a>
+        <a href="#dba">DBA</a>
+        <a href="#nlse">N-LSE</a>
+        <a href="#citation">BibTeX</a>
+      </div>
+    </nav>
+  </div>
+
+  <header class="hero wrap">
+    <h1><span>ELSA: Evaluating Localization of Social Activities</span>
+      <span>in Urban Streets Using Open-Vocabulary Detection</span></h1>
+    <ul class="authors" aria-label="Authors">
+      <li><a href="https://potpov.github.io/marco-cipriano/" target="_blank" rel="noopener">Marco Cipriano</a><sup>1,*</sup></li>
+      <li><a href="https://www.maryamhosseini.me/research/" target="_blank" rel="noopener">Maryam Hosseini</a><sup>2,*</sup></li>
+      <li>Daniel Hodczak<sup>2</sup></li>
+      <li>Mats Ouchiian<sup>1</sup></li>
+      <li>Sedigheh Eslami<sup>1</sup></li>
+      <li>Liu Liu<sup>3</sup></li>
+      <li>Andres Sevtsuk<sup>3</sup></li>
+      <li>Gerard de Melo<sup>1</sup></li>
+    </ul>
+    <ul class="affiliations" aria-label="Affiliations">
+      <li><sup>1</sup> Hasso Plattner Institute</li>
+      <li><sup>2</sup> University of California, Berkeley</li>
+      <li><sup>3</sup> Massachusetts Institute of Technology</li>
+    </ul>
+    <p class="equal"><sup>*</sup> Equal contribution</p>
+    <p class="venue">ICLR 2027</p>
+    <div class="resources">
+      <a class="resource" href="https://openreview.net/pdf?id=71clOPyEJg" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M13.5 2.75H6.75A1.75 1.75 0 0 0 5 4.5v15a1.75 1.75 0 0 0 1.75 1.75h10.5A1.75 1.75 0 0 0 19 19.5V8.25z"/>
+          <path d="M13 2.75v6h6M8.75 12h6.5m-6.5 3.75h6.5"/>
+        </svg> Paper
+      </a>
+      <a class="resource" href="https://github.com/potpov/elsa" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.23.48-2.7-.95-2.7-.95-.37-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.32.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.88.31-1.59.82-2.15-.08-.2-.35-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.43 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.19c0 .21.14.46.55.38A8 8 0 0 0 8 0z"/>
+        </svg> Repository
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section wrap" id="dataset" aria-labelledby="dataset-title">
+      <div class="section-intro">
+        <h2 id="dataset-title">Localizing activity in crowded scenes</h2>
+        <p>In urban streets, each image can contain a large number of people engaged in diverse activities. <strong>We introduce a benchmark dataset</strong> to measure how well open-vocabulary detectors recognize these activities and localize the individuals and groups involved.</p>
+      </div>
+
+      <figure class="figure street-figure" id="street-figure" aria-label="Annotated New York City street scene">
+        <div class="street-scene" id="street-scene">
+          <div class="street-map" aria-hidden="true"></div>
+          <div class="street-overlays" id="street-overlays" role="group" aria-label="35 annotated bounding boxes"></div>
+        </div>
+      </figure>
+
+      <div class="dataset-summary">
+        <div class="dataset-copy">
+          <h3>The ELSA benchmark</h3>
+          <p>ELSA is the first multi-label benchmark for detecting individual and group activities in still street-level images.</p>
+          <p>It contains <strong>1,500 New York City images</strong> from Apple Look Around, Google Street View, and Bing Streetside, with <strong>6,384 annotated boxes</strong> and 265 combinations of 26 labels.</p>
+          <a class="resource data-link" href="https://github.com/potpov/elsa" target="_blank" rel="noopener">
+            Download the dataset <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <figure class="stats" id="dataset-stats">
+          <figcaption><strong>Activities in ELSA</strong><span>Annotated boxes per label</span></figcaption>
+          <ul class="bars">
+            <li class="stat-row" style="--width:100.00%;--delay:0ms"><span>Dining</span><strong>190</strong><span class="bar-track" aria-hidden="true"><i></i></span></li>
+            <li class="stat-row" style="--width:91.58%;--delay:70ms"><span>Pushing a stroller</span><strong>174</strong><span class="bar-track" aria-hidden="true"><i></i></span></li>
+            <li class="stat-row" style="--width:84.74%;--delay:140ms"><span>Cycling</span><strong>161</strong><span class="bar-track" aria-hidden="true"><i></i></span></li>
+            <li class="stat-row" style="--width:50.00%;--delay:210ms"><span>Waiting for a bus</span><strong>95</strong><span class="bar-track" aria-hidden="true"><i></i></span></li>
+            <li class="stat-row" style="--width:32.63%;--delay:280ms"><span>Interacting with pets</span><strong>62</strong><span class="bar-track" aria-hidden="true"><i></i></span></li>
+            <li class="stat-row" style="--width:15.26%;--delay:350ms"><span>Using a wheelchair</span><strong>29</strong><span class="bar-track" aria-hidden="true"><i></i></span></li>
+            <li class="stat-row" style="--width:14.74%;--delay:420ms"><span>Taking photos</span><strong>28</strong><span class="bar-track" aria-hidden="true"><i></i></span></li>
+          </ul>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section method" id="dba" aria-labelledby="dba-title">
+      <div class="wrap">
+        <div class="section-intro">
+          <h2 id="dba-title">Dynamic Box Aggregation</h2>
+          <p>Class-agnostic non-maximum suppression (NMS) keeps the highest-scoring box, which can hide contradictions<br class="dba-line-break">
+            or discard valid descriptions. <strong>We introduce a Dynamic Box Aggregation (DBA)</strong> algorithm that keeps overlapping<br class="dba-line-break">
+            boxes near the top score, crediting correct matches for synonyms and counting contradictions as false positives.</p>
+        </div>
+
+        <figure class="figure method-figure dba-demo" id="dba-demo" data-case="synonym" data-stage="result" aria-labelledby="dba-caption">
+          <figcaption class="figure-toolbar dba-toolbar" id="dba-caption">
+            <button type="button" class="example-arrow" data-dba-step="-1" aria-label="Previous DBA example" aria-controls="dba-comparison" data-interactive hidden>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10 3-5 5 5 5"/></svg>
+            </button>
+            <div class="dba-caption"><strong>DBA vs NMS</strong><span class="control-label" id="dba-example" aria-live="polite">Synonymous queries · 1 of 2</span></div>
+            <button type="button" class="example-arrow" data-dba-step="1" aria-label="Next DBA example" aria-controls="dba-comparison" data-interactive hidden>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>
+            </button>
+          </figcaption>
+          <div class="comparison" id="dba-comparison">
+            <div class="comparison-panel nms-panel">
+              <header class="comparison-heading">
+                <h3>Class-agnostic NMS</h3>
+                <span class="panel-outcome">Only the top box is evaluated</span>
+              </header>
+              <div class="comparison-scene">
+                <div class="target-art" aria-hidden="true"></div>
+                <span class="prediction first"><span class="box-label"><span data-dba-label="0">A person standing</span> <b>0.84</b></span></span>
+                <span class="prediction second"><span class="box-label"><span data-dba-label="1">An individual standing</span> <b>0.77</b></span></span>
+              </div>
+            </div>
+            <div class="comparison-panel dba-panel">
+              <header class="comparison-heading">
+                <h3>Dynamic Box Aggregation</h3>
+                <span class="panel-outcome" aria-live="polite">Both true positives</span>
+              </header>
+              <div class="comparison-scene">
+                <div class="target-art" aria-hidden="true"></div>
+                <span class="prediction first"><span class="box-label"><span data-dba-label="0">A person standing</span> <b>0.84</b></span></span>
+                <span class="prediction second"><span class="box-label"><span data-dba-label="1">An individual standing</span> <b>0.77</b></span></span>
+              </div>
+            </div>
+          </div>
+        </figure>
+
+        <div class="usage">
+          <div>
+            <h3>Run DBA on your predictions</h3>
+            <p>The ELSA package is designed to apply DBA in any detection domain using your own labels and consistency rules.</p>
+          </div>
+          <div class="codebox">
+            <div class="code-header"><span>Python package</span></div>
+            <pre><code>pip install elsa
+
+<span class="code-keyword">import</span> elsa
+elsa.dba(predictions)</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section method" id="nlse" aria-labelledby="nlse-title">
+      <div class="wrap">
+        <div class="section-intro">
+          <h2 id="nlse-title">Normalized Log-Sum-Exp</h2>
+          <p>Some open-vocabulary detectors assign each query token a probability score for how well it matches a proposed region, and Max-Logit uses the highest token score.</p>
+          <p><strong>We present Normalized Log-Sum-Exp (N-LSE)</strong>, a new approach for reranking detections.<br>N-LSE averages the relevant token scores within each label and takes a soft maximum over the label scores, limiting score inflation from a single high-scoring token.</p>
+        </div>
+
+        <figure class="figure method-figure score-demo" id="score-demo" data-mode="max" aria-label="N-LSE reranking example">
+          <div class="score-comparison">
+            <div class="score-target">
+              <div class="score-scene" role="img" aria-label="One highlighted detection of a person standing and using a phone.">
+                <div class="target-art phone-art" aria-hidden="true"></div>
+                <span class="prediction score-box" aria-hidden="true"></span>
+              </div>
+            </div>
+            <div class="score-detail">
+              <div class="score-controls">
+                <div class="segments" role="group" aria-label="Ranking score" data-interactive hidden>
+                  <button type="button" data-mode="max" aria-pressed="true">Max-Logit</button>
+                  <button type="button" data-mode="nlse" aria-pressed="false">N-LSE</button>
+                </div>
+              </div>
+              <div class="prompt-ranking" id="prompt-ranking" role="group" aria-label="Ranked descriptions for the highlighted box">
+                <article class="prompt-card" aria-label="A person sitting and dining">
+                  <header><h3>Rank 1</h3><output aria-label="Description score">0.82</output></header>
+                  <div class="token-scores" role="group" aria-label="Confidence by token">
+                    <div class="token-score"><span>A</span><strong>0.14</strong></div>
+                    <div class="token-score" data-label="condition"><span>person</span><strong>0.82</strong></div>
+                    <div class="token-score" data-label="state"><span>sitting</span><strong>0.10</strong></div>
+                    <div class="token-score"><span>and</span><strong>0.09</strong></div>
+                    <div class="token-score" data-label="activity"><span>dining</span><strong>0.12</strong></div>
+                  </div>
+                </article>
+                <article class="prompt-card" aria-label="A person standing and using a phone">
+                  <header><h3>Rank 2</h3><output aria-label="Description score">0.66</output></header>
+                  <div class="token-scores" role="group" aria-label="Confidence by token">
+                    <div class="token-score"><span>A</span><strong>0.09</strong></div>
+                    <div class="token-score" data-label="condition"><span>person</span><strong>0.58</strong></div>
+                    <div class="token-score" data-label="state"><span>standing</span><strong>0.65</strong></div>
+                    <div class="token-score"><span>and</span><strong>0.11</strong></div>
+                    <div class="token-score" data-label="activity"><span>using</span><strong>0.52</strong></div>
+                    <div class="token-score"><span>a</span><strong>0.08</strong></div>
+                    <div class="token-score" data-label="activity"><span>phone</span><strong>0.66</strong></div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </figure>
+
+        <div class="usage">
+          <div>
+            <h3>Try it on your model’s predictions</h3>
+            <p>We provide a package to apply N-LSE to predictions from any benchmark on compatible open-vocabulary detectors.</p>
+          </div>
+          <div class="codebox">
+            <div class="code-header"><span>Python package</span></div>
+            <pre><code>pip install elsa
+
+<span class="code-keyword">import</span> elsa
+preds = elsa.nlse(preds)</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap citation" id="citation" aria-labelledby="citation-title">
+      <h2 id="citation-title">BibTeX</h2>
+      <div class="codebox">
+        <div class="code-header citation-actions" data-interactive hidden>
+          <button type="button" class="button subtle" id="copy-bib" aria-live="polite">Copy BibTeX</button>
+        </div>
+        <pre><code id="bibtex">@inproceedings{cipriano2027elsa,
+  title     = {{ELSA}: Evaluating Localization of Social Activities in
+               Urban Streets Using Open-Vocabulary Detection},
+  author    = {Cipriano, Marco and Hosseini, Maryam and Hodczak, Daniel and
+               Ouchiian, Mats and Eslami, Sedigheh and Liu, Liu and
+               Sevtsuk, Andres and de Melo, Gerard},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2027}
+}</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner"><a href="#top">Back to top ↑</a></div>
+  </footer>
+</body>
+</html>

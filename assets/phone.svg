@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="433" viewBox="0 0 768 433">
+  <defs>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0v28" fill="none" stroke="#bea0b1" stroke-opacity=".23"/></pattern>
+    <g id="person">
+      <circle cx="0" cy="0" r="13"/>
+      <path d="M-17 19Q0 14 17 19l-4 56h-26z"/>
+      <path d="M-5 72l-8 39m18-39 8 39m-28-81-6 28m36-28 6 28" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <rect width="768" height="433" fill="#534051"/>
+  <rect width="768" height="433" fill="url(#grid)"/>
+  <path d="M0 48H768M0 182H768M0 266H768" fill="none" stroke="#aa8b9b" stroke-opacity=".57"/>
+  <path d="M40 48v134m170-134v134m150-134v134m134-134v134m205-134v134" fill="none" stroke="#aa8b9b" stroke-opacity=".57"/>
+  <g fill="#a78b9d" color="#a78b9d" opacity=".8">
+    <use href="#person" x="125" y="188" transform="translate(-12,-19) scale(1.1)"/>
+    <use href="#person" x="236" y="194"/>
+    <use href="#person" x="500" y="170"/>
+    <use href="#person" x="651" y="226"/>
+    <use href="#person" x="710" y="164"/>
+  </g>
+  <ellipse cx="314" cy="365" rx="26" ry="7" fill="#392934"/>
+  <circle cx="315" cy="185" r="16" fill="#d0aabf"/>
+  <path d="M298 209q17-8 34 0l-4 68h-27z" fill="#d0aabf"/>
+  <path d="M305 273l-8 85m24-85 12 85m-32-140-8 28 17 11m20-39 10 29-20 11" fill="none" stroke="#d0aabf" stroke-width="10" stroke-linecap="round"/>
+  <rect x="311" y="247" width="11" height="18" rx="2" fill="#f3dbb3" transform="rotate(-15 316 256)"/>
+</svg>
